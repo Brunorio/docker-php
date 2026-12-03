@@ -1,4 +1,5 @@
-FROM php:7.4-fpm-alpine
+# PHP 7.4 está em EOL desde 11/2022 - 7.4.33 é a última versão lançada
+FROM php:7.4.33-fpm-alpine
 
 WORKDIR /projects
 
@@ -21,3 +22,5 @@ RUN pecl install xdebug-3.1.6 \
 
 RUN curl -sS https://getcomposer.org/installer | php; \
 mv composer.phar /usr/local/bin/composer;
+
+COPY uploads.ini /usr/local/etc/php/conf.d/uploads.ini
