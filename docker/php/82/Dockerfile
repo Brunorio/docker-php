@@ -1,4 +1,4 @@
-FROM php:8.2-fpm-alpine
+FROM php:8.2.36-fpm-alpine
 
 WORKDIR /projects
 
@@ -16,3 +16,5 @@ RUN pecl install xdebug \
 
 RUN curl -sS https://getcomposer.org/installer | php; \
 mv composer.phar /usr/local/bin/composer;
+
+COPY uploads.ini /usr/local/etc/php/conf.d/uploads.ini
